@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
@@ -124,6 +127,33 @@ class _OfflineMapPageState extends State<OfflineMapPage> {
     }
   }
 
+  Future<void> _addKeralaBoundary() async {
+    final controller = _mapController;
+    if (controller == null) return;
+
+    try {
+      final geoJsonString = await rootBundle.loadString(
+        'assets/geojson/kerala_boundary.geojson',
+      );
+
+      final geoJson = jsonDecode(geoJsonString) as Map<String, dynamic>;
+
+      await controller.addGeoJsonSource('kerala-boundary-source', geoJson);
+
+      await controller.addLineLayer(
+        'kerala-boundary-source',
+        'kerala-boundary-line',
+        const LineLayerProperties(
+          lineColor: '#00C853',
+          lineWidth: 3.0,
+          lineOpacity: 1.0,
+        ),
+      );
+    } catch (e) {
+      debugPrint('Kerala boundary error: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final bounds = widget.state.bounds;
@@ -139,6 +169,9 @@ class _OfflineMapPageState extends State<OfflineMapPage> {
 
               onMapCreated: (controller) {
                 _mapController = controller;
+              },
+              onStyleLoadedCallback: () async {
+                await _addKeralaBoundary();
               },
 
               initialCameraPosition: CameraPosition(
