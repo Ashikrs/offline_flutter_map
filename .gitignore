@@ -1,0 +1,12 @@
+.dart_tool/
+.flutter-plugins*
+.packages
+build/
+.pub-cache/
+.pub/
+backend/node_modules/
+backend/maps/*.mbtiles
+backend/glyphs/**/*.pbf
+scripts/work/
+android/local.properties
+ios/Pods/

@@ -1,0 +1,29 @@
+name: offline_state_maps
+description: State-wise offline OpenStreetMap vector tiles for Flutter (GetX MVC).
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.7.3
+  dio: ^5.11.1
+  crypto: ^3.0.8
+  path_provider: ^2.1.6
+  maplibre_gl: 0.27.1
+  background_downloader: ^9.5.9
+  geolocator: ^14.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

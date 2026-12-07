@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "offline_state_maps",
+            "request": "launch",
+            "type": "dart",
+            "toolArgs": [
+                "--dart-define=MAP_API_BASE_URL=https://offline-map-backend-75pc.onrender.com"
+            ]
+        },
+        {
+            "name": "offline_state_maps (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile",
+            "toolArgs": [
+                "--dart-define=MAP_API_BASE_URL=https://offline-map-backend-75pc.onrender.com"
+            ]
+        },
+        {
+            "name": "offline_state_maps (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release",
+            "toolArgs": [
+                "--dart-define=MAP_API_BASE_URL=https://offline-map-backend-75pc.onrender.com"
+            ]
+        }
+    ]
+}
